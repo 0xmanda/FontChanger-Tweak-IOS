@@ -38,8 +38,9 @@ conflicting tweak is detected, it switches to **Safe Mode** automatically instea
 
 | Scheme | Package architecture | Status |
 |--------|----------------------|--------|
-| **roothide** | `iphoneos-arm64e` | ✅ Tested |
+| **Rootfull** | `iphoneos-arm` | ✅ Supported |
 | **Rootless** | `iphoneos-arm64` | ✅ Supported |
+| **roothide** | `iphoneos-arm64e` | ✅ Tested |
 
 Download the `.deb` that matches your jailbreak. A rootless package will not install on roothide and the other way round.
 
