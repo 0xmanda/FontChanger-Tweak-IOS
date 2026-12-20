@@ -1,5 +1,5 @@
 /*
- * FontChanger - system-wide custom font replacement for jailbroken iOS (roothide / Theos).
+ * FontChanger - system-wide custom font replacement for jailbroken iOS (rootful / rootless / roothide, Theos).
  *
  * HOW IT WORKS
  *   The tweak is injected into every UIKit process (see FontChanger.plist). Inside each process it
@@ -49,9 +49,14 @@
 #import <objc/runtime.h>
 #import <dlfcn.h>
 
-// roothide: files installed by the tweak live under a random jbroot. jbroot() maps a path into it.
-#if __has_include(<roothide.h>)
+// jbroot(): maps a path into the jailbreak root of the scheme the package was built for.
+//   roothide : <roothide.h> resolves the random jbroot at runtime        (FC_ROOTHIDE, set in Makefile)
+//   rootless : "/var/jb" + path   (THEOS_PACKAGE_INSTALL_PREFIX, set by Theos)
+//   rootful  : path unchanged     (THEOS_PACKAGE_INSTALL_PREFIX is empty)
+#if defined(FC_ROOTHIDE)
 #import <roothide.h>
+#elif defined(THEOS_PACKAGE_INSTALL_PREFIX)
+#define jbroot(path) ([@THEOS_PACKAGE_INSTALL_PREFIX stringByAppendingString:(path)])
 #else
 #define jbroot(path) (path)
 #endif
@@ -63,7 +68,7 @@
 #define FONTLIST_PATH  @"/var/mobile/Library/Preferences/com.dedsec.fontchanger.fontlist.plist"
 #define DEBUGLOG_PATH  @"/var/mobile/Library/Preferences/com.dedsec.fontchanger.debug.log"
 
-// Directory of fonts installed by the package itself (inside the roothide jbroot)
+// Directory of fonts installed by the package itself (inside the jbroot of the current scheme)
 static NSString *FCFontsDir(void) { return jbroot(@"/Library/FontChanger/Fonts/"); }
 
 // ---- State --------------------------------------------------------------

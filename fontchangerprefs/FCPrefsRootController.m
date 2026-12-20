@@ -21,10 +21,14 @@
 #import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
 #import <sys/utsname.h>
 
-// roothide: binaries live under a random jbroot, so "/usr/bin/..." does not exist.
-// jbroot() maps a path into the real jailbreak root. Fall back to the path itself on other schemes.
-#if __has_include(<roothide.h>)
+// jbroot(): maps a path into the jailbreak root of the scheme the package was built for.
+//   roothide : <roothide.h> resolves the random jbroot at runtime        (FC_ROOTHIDE, set in Makefile)
+//   rootless : "/var/jb" + path   (THEOS_PACKAGE_INSTALL_PREFIX, set by Theos)
+//   rootful  : path unchanged     (THEOS_PACKAGE_INSTALL_PREFIX is empty)
+#if defined(FC_ROOTHIDE)
 #import <roothide.h>
+#elif defined(THEOS_PACKAGE_INSTALL_PREFIX)
+#define jbroot(path) ([@THEOS_PACKAGE_INSTALL_PREFIX stringByAppendingString:(path)])
 #else
 #define jbroot(path) (path)
 #endif

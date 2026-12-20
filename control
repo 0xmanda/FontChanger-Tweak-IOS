@@ -1,6 +1,7 @@
+Icon: https://0xmanda.github.io/icons/FontChanger.png
 Package: com.dedsec.fontchanger
-Name: fontchanger
-Depends: mobilesubstrate, preferenceloader
+Name: FontChanger
+Depends: mobilesubstrate, preferenceloader, firmware (>= 14.0)
 version: 1.0.0
 Architecture: iphoneos-arm
 Description: System-wide custom font replacement for IOS.
