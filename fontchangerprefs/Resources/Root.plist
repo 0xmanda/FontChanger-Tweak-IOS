@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>title</key><string>FontChanger</string>
+    <key>items</key>
+    <array>
+        <dict>
+            <key>cell</key><string>PSGroupCell</string>
+            <key>label</key><string>FontChanger v1.0.0</string>
+            <key>footerText</key><string>System-wide custom font replacement.</string>
+        </dict>
+        <dict>
+            <key>cell</key><string>PSSwitchCell</string>
+            <key>default</key><true/>
+            <key>defaults</key><string>com.dedsec.fontchanger</string>
+            <key>key</key><string>enabled</string>
+            <key>label</key><string>Enable FontChanger</string>
+            <key>PostNotification</key><string>com.dedsec.fontchanger/reload</string>
+        </dict>
+
+        <dict>
+            <key>cell</key><string>PSGroupCell</string>
+            <key>label</key><string>Font Selection</string>
+            <key>footerText</key><string>Choose a font for each weight. Weights left on Default are derived from the Regular font (for example MyFont-Bold).</string>
+        </dict>
+        <dict>
+            <key>cell</key><string>PSLinkCell</string>
+            <key>detail</key><string>FCFontListController</string>
+            <key>isController</key><true/>
+            <key>key</key><string>fontRegular</string>
+            <key>label</key><string>Regular Font</string>
+            <key>default</key><string>Default</string>
+        </dict>
+        <dict>
+            <key>cell</key><string>PSLinkCell</string>
+            <key>detail</key><string>FCFontListController</string>
+            <key>isController</key><true/>
+            <key>key</key><string>fontBold</string>
+            <key>label</key><string>Bold Font</string>
+            <key>default</key><string>Default</string>
+        </dict>
+        <dict>
+            <key>cell</key><string>PSLinkCell</string>
+            <key>detail</key><string>FCFontListController</string>
+            <key>isController</key><true/>
+            <key>key</key><string>fontItalic</string>
+            <key>label</key><string>Italic Font</string>
+            <key>default</key><string>Default</string>
+        </dict>
+        <dict>
+            <key>cell</key><string>PSLinkCell</string>
+            <key>detail</key><string>FCFontListController</string>
+            <key>isController</key><true/>
+            <key>key</key><string>fontMedium</string>
+            <key>label</key><string>Medium Font</string>
+            <key>default</key><string>Default</string>
+        </dict>
+        <dict>
+            <key>cell</key><string>PSLinkCell</string>
+            <key>detail</key><string>FCFontListController</string>
+            <key>isController</key><true/>
+            <key>key</key><string>fontHeavy</string>
+            <key>label</key><string>Heavy Font</string>
+            <key>default</key><string>Default</string>
+        </dict>
+        <dict>
+            <key>cell</key><string>PSLinkCell</string>
+            <key>detail</key><string>FCFontListController</string>
+            <key>isController</key><true/>
+            <key>key</key><string>fontLight</string>
+            <key>label</key><string>Light Font</string>
+            <key>default</key><string>Default</string>
+        </dict>
+
+        <dict>
+            <key>cell</key><string>PSGroupCell</string>
+            <key>label</key><string>Custom Fonts</string>
+            <key>footerText</key><string>Import .ttf or .otf files from the Files app. They are copied to /var/mobile/Documents/FontChanger/ and appear in the font lists above.</string>
+        </dict>
+        <dict>
+            <key>cell</key><string>PSButtonCell</string>
+            <key>action</key><string>importFont</string>
+            <key>label</key><string>Import Font (.ttf / .otf)</string>
+        </dict>
+
+        <dict>
+            <key>cell</key><string>PSGroupCell</string>
+            <key>label</key><string>Blacklist</string>
+            <key>footerText</key><string>Apps listed here will keep their original fonts.</string>
+        </dict>
+        <dict>
+            <key>cell</key><string>PSLinkCell</string>
+            <key>detail</key><string>FCBlacklistController</string>
+            <key>icon</key><string>apps.png</string>
+            <key>isController</key><true/>
+            <key>label</key><string>Manage Blacklist</string>
+        </dict>
+
+        <dict>
+            <key>cell</key><string>PSGroupCell</string>
+            <key>label</key><string>Actions</string>
+            <key>footerText</key><string>Safe Mode only applies fonts to user-installed apps and leaves SpringBoard and system apps untouched. It turns on automatically as soon as SpringBoard crashes or hangs, or when another font tweak is detected, so there is no respring loop.</string>
+        </dict>
+        <dict>
+            <key>cell</key><string>PSButtonCell</string>
+            <key>action</key><string>respring</string>
+            <key>label</key><string>Respring</string>
+        </dict>
+        <dict>
+            <key>cell</key><string>PSButtonCell</string>
+            <key>action</key><string>toggleSafeMode</string>
+            <key>label</key><string>Safe Mode</string>
+        </dict>
+        <dict>
+            <key>cell</key><string>PSButtonCell</string>
+            <key>action</key><string>resetPrefs</string>
+            <key>label</key><string>Reset All Settings</string>
+        </dict>
+
+        <dict>
+            <key>cell</key><string>PSGroupCell</string>
+            <key>label</key><string>Debugging</string>
+            <key>footerText</key><string>Creates a .txt report about crashes, conflicts with other tweaks and fonts that failed to load. Choose where to save it in the Files app and send it to the developer.</string>
+        </dict>
+        <dict>
+            <key>cell</key><string>PSButtonCell</string>
+            <key>action</key><string>exportLog</string>
+            <key>label</key><string>Export Log</string>
+        </dict>
+
+        <dict>
+            <key>cell</key><string>PSGroupCell</string>
+            <key>label</key><string>About</string>
+            <key>footerText</key><string>FontChanger v1.0.0 — Made with ❤️ by DedSec</string>
+        </dict>
+        <dict>
+            <key>cell</key><string>PSButtonCell</string>
+            <key>action</key><string>openSourceCode</string>
+            <key>label</key><string>Source Code</string>
+        </dict>
+    </array>
+</dict>
+</plist>

@@ -1,0 +1,9 @@
+Package: com.dedsec.fontchanger
+Name: fontchanger
+Depends: mobilesubstrate, preferenceloader
+version: 1.0.0
+Architecture: iphoneos-arm
+Description: System-wide custom font replacement for IOS.
+Maintainer: DedSec
+Author: DedSec
+Section: Tweaks
