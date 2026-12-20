@@ -59,7 +59,7 @@ static BOOL FCRun(NSString *path, NSArray<NSString *> *argv) {
 #define DEBUGLOG_PATH @"/var/mobile/Library/Preferences/com.dedsec.fontchanger.debug.log"
 
 // Repository opened by the "Source Code" row on the About page. Change this to your own repository URL.
-#define SOURCE_CODE_URL @"https://github.com/yourname/FontChanger"
+#define SOURCE_CODE_URL @"https://github.com/0xmanda/FontChanger-Tweak-IOS"
 
 // Private UIKit API: icon of an installed app (format 0 = 29pt Settings size)
 @interface UIImage (FCPrivate)
