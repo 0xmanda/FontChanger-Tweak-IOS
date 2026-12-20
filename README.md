@@ -69,16 +69,28 @@ reused if you reinstall; delete `com.dedsec.fontchanger.plist` from `/var/mobile
 
 ## 🔨 Build from Source
 
-**roothide**
+**3 in 1**
 
 ```
-make clean && make package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=roothide
+for s in "" rootless roothide; do make clean package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=$s || break; done
+```
+
+**Rootfull**
+
+```
+make clean && make package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=
 ```
 
 **Rootless**
 
 ```
 make clean && make package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless
+```
+
+**roothide**
+
+```
+make clean && make package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=roothide
 ```
 
 The finished package appears in `packages/`. The six icons (`icon*.png`, `apps*.png`) must exist in
